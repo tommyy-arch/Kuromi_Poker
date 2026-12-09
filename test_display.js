@@ -1,0 +1,4 @@
+const E=require('./engine.js');let i=0,c=(r,s=0)=>({id:'c'+i++,r,s}),j=()=>({id:'j'+i++,joker:true}),ok=(n,x)=>{if(!x)throw Error(n)};
+let run=E.evalMove([c(0,0),c(1,2),c(2,3),c(3,2),j(),c(5,0)]),shown=E.displayCards(run);ok('straight order',shown.map(x=>x.r).join(',')==='0,1,2,3,4,5');ok('joker rank and physical id',shown[4].joker&&shown[4].r===4&&shown[4].id.startsWith('j'));ok('straight key',run.key[0]===5);
+let fh=E.evalMove([c(7),c(7,1),c(7,2),c(3),c(3,1)]);ok('full house groups',E.displayCards(fh).map(x=>x.r).join(',')==='7,7,7,3,3');let stp=E.evalMove([c(1),c(1,3),c(2),c(2,3),c(3),c(3,3)]);ok('STP groups',E.displayCards(stp).map(x=>x.r).join(',')==='1,1,2,2,3,3');
+let s=E.create(1,4,1),open=s.opening,seat=s.turn,m=E.legalMoves(s,seat).find(x=>x.cards.some(c=>c.id===s.requiredId));ok('opening pending',open);ok('opening accepted',E.applyPlay(s,seat,m.cards).ok&&!s.opening);console.log('PASS: display ordering, Joker assignment, grouping, opening clear');
